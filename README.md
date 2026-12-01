@@ -1,35 +1,96 @@
-# Raqmio — موقع الشركة
+<p align="center">
+  <img src="docs/readme-banner.svg" width="100%" alt="Raqmio bilingual digital studio banner" />
+</p>
 
-موقع ثابت (Static) ثنائي اللغة (عربي/English) بدون أي اعتماديات. لا يحتاج PHP ولا قاعدة بيانات.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2500&pause=900&color=18D5D0&center=true&vCenter=true&width=760&lines=One+brand.+Two+languages.;A+static+site+with+a+deliberate+build+pipeline.;Arabic+RTL+%2B+English+LTR." alt="Animated Raqmio tagline" />
+</p>
 
-## الرفع على الاستضافة
-1. ارفع **محتويات** مجلد `dist/` (وليس المجلد نفسه) إلى `public_html` (أو جذر الدومين).
-2. تأكد أن الملف المخفي `.htaccess` اتنقل معاه (يفعّل HTTPS وصفحة 404 والكاش).
-3. أعد البناء بالدومين الحقيقي لتوليد روابط SEO الصحيحة.
+<p align="center">
+  <a href="https://ka2410.github.io/RAQMIO/"><img src="https://img.shields.io/badge/Live%20Preview-Raqmio-18D5D0?style=for-the-badge&logo=googlechrome&logoColor=06151a" alt="Raqmio live preview" /></a>
+  <a href="https://github.com/Ka2410/RAQMIO/actions"><img src="https://img.shields.io/badge/Build%20%26%20Verify-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="Raqmio CI" /></a>
+</p>
 
-## GitHub Pages
+<p align="center">
+  <img src="public/og-image.png" width="100%" alt="Raqmio social and website preview" />
+</p>
 
-المستودع `Ka2410/RAQMIO` ينشر ملفات الموقع الثابتة من جذر فرع `main`. رابط الموقع: `https://ka2410.github.io/RAQMIO/`. عند تحديث الكود، شغّل البناء بإعداد `SITE_URL` و`SITE_BASE=/RAQMIO`، ثم انسخ محتويات `dist/` إلى جذر المستودع وادفع التغييرات إلى `main`. ملفات الصفحات والأصول تدعم مسار GitHub Pages الفرعي.
+## ✦ Overview
 
-ملف `site.config.zip` نسخة مضغوطة من الملفات، لذلك لا يُرفع مع مصدر المشروع.
+Raqmio is a bilingual static company website. The source is organized around a single configuration file, reusable Arabic/English copy, structured content, a rendering layer, and a generated production site.
 
-## قبل الإطلاق (مرة واحدة)
-عدّل `site.config.mjs` (البريد، حسابات السوشيال إن وجدت) ثم ابنِ بالدومين الحقيقي:
+The project does not require PHP or a database for its current static website.
 
+## 🧭 Build Pipeline
+
+```mermaid
+flowchart LR
+    A[site.config.mjs] --> D[Build scripts]
+    B[src/copy.mjs] --> D
+    C[src/content.mjs] --> D
+    D --> E[dist/]
+    E --> F[Local preview]
+    E --> G[Static hosting]
 ```
-SITE_URL=https://your-domain.com npm run build
+
+## 🌍 Bilingual Experience
+
+- Arabic pages use RTL direction.
+- English pages use LTR direction.
+- Shared page structure keeps both languages aligned.
+- Content is maintained separately from rendering.
+- Contact links and public settings are centralized in configuration.
+
+## 🧰 Technology & Structure
+
+| File | Responsibility |
+|---|---|
+| `site.config.mjs` | Domain, base path, contact, and site facts |
+| `src/copy.mjs` | Arabic and English copy |
+| `src/content.mjs` | Service and page data |
+| `src/render.mjs` | HTML rendering |
+| `src/styles.css` | Visual system |
+| `src/site.js` | Browser interactions |
+| `scripts/` | Build, local server, and verification |
+
+The site uses Node.js scripts and no runtime framework is required for the generated pages.
+
+## ▶️ Run Locally
+
+Use Node.js 22.16.0 or later.
+
+```bash
+npm install
+npm run dev
 ```
 
-هذا يضيف canonical وOpen Graph وsitemap.xml وrobots.txt بروابط صحيحة.
+## 🏗️ Build & Verify
 
-## الأوامر
-- `npm run dev` — معاينة محلية على http://localhost:4173/
-- `npm run build` — توليد `dist/`
-- `npm run verify` — بناء + فحص الروابط والعناوين وalt وhreflang والأصول
+```bash
+npm run build
+npm run verify
+```
 
-## البنية
-- `site.config.mjs` — الهاتف، الواتساب، البريد، الدومين
-- `src/copy.mjs` — كل النصوص عربي/إنجليزي
-- `src/content.mjs` — الخدمات الست
-- `src/render.mjs` — القوالب | `src/styles.css` | `src/site.js`
-- `public/` — الشعار والخطوط (مستضافة محليًا، بدون طلبات خارجية) وصورة المشاركة
+The verification command builds the site and checks generated routes, internal navigation, metadata, accessible text alternatives, language alternates, and required assets.
+
+## 🚀 Deployment
+
+For the GitHub Pages project path:
+
+```bash
+SITE_URL=https://ka2410.github.io SITE_BASE=/RAQMIO npm run build
+```
+
+For a custom/root domain, build with the confirmed domain and no project base path:
+
+```bash
+SITE_URL=https://your-domain.example npm run build
+```
+
+Replace the example domain with the real approved domain before publishing. Upload the generated `dist/` contents according to the hosting workflow.
+
+## 🧪 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the source-of-truth map, build rules, and pull-request checklist.
+
+<p align="center"><sub>Clear structure. Two languages. One consistent experience.</sub></p>
